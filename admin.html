@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZELICIOUS | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261226d">
+</head>
+<body data-page="admin">
+<section id="admin" hidden><div class="top"><button type="button" id="burger" aria-label="Open menu" aria-expanded="false" hidden>☰</button><b class="logo">ZELICIOUS</b><a href="index.html#home" aria-label="Back to website" title="Back to website">🏠</a><button type="button" class="mode" aria-label="Toggle dark mode">🌓</button></div>
+<form id="lform" style="max-width:380px;margin:30px auto"><h2>Admin login</h2><input name="u" aria-label="Username" placeholder="Username" autocomplete="username" required><input name="pw" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required><button class="btn">Login</button><p role="status"></p></form>
+<div id="panel" class="dash" hidden><aside><h3>Admin panel</h3><button type="button" data-tab="videos" class="on" role="tab" aria-selected="true" aria-controls="page-videos">🎬 Videos</button><button type="button" data-tab="msg" role="tab" aria-selected="false" aria-controls="page-msg">👋 Daily message</button><button type="button" data-tab="chat" role="tab" aria-selected="false" aria-controls="page-chat">💬 Chat &amp; comments</button><button type="button" data-tab="account" role="tab" aria-selected="false" aria-controls="page-account">⚙️ Account settings</button><button type="button" id="out">🚪 Logout</button></aside><div><div id="page-videos" data-page="videos" role="tabpanel">
+<form id="vform"><h3>Add video</h3><input name="title" aria-label="Title" placeholder="Title" required><select name="cat" aria-label="Category"><option>Sweet<option>Fast Food<option>BBQ<option>Others</select><textarea name="desc" aria-label="Description" placeholder="Description"></textarea><input name="url" type="url" aria-label="Instagram link" placeholder="Instagram link (or choose a video file)"><label>Thumbnail<input name="thumb" type="file" accept="image/*" required></label><label>Video file (optional, max 32 MB)<input name="file" type="file" accept="video/mp4,video/webm"></label><button class="btn">Post video</button><p id="vmsg" role="status"></p></form><h2 style="margin-top:48px">Videos</h2><div id="mine" class="grid"></div></div>
+<div id="page-msg" data-page="msg" role="tabpanel" hidden><form id="hform"><h3>Daily hello message</h3><textarea name="text" aria-label="Message" placeholder="Assalam o Alaikum! Aaj ki video..." maxlength="200"></textarea><button class="btn">Save message</button><p id="hmsg" role="status">Leave empty to hide it.</p></form></div>
+<div id="page-chat" data-page="chat" role="tabpanel" hidden><h2>Messages</h2><div id="threads"><p>No messages yet.</p></div><h2 style="margin-top:40px">Comments</h2><div id="allc"></div></div>
+<div id="page-account" data-page="account" role="tabpanel" hidden><h2>Account settings</h2>
+<form id="picform" class="box"><h3>Profile picture</h3><div class="pic" style="width:120px;height:120px;border-radius:50%;margin:12px 0"></div><input name="file" type="file" accept="image/*" aria-label="New profile picture" required><button class="btn">Change picture</button><p role="status"></p></form>
+<form id="uform" class="box"><h3>Username</h3><input name="u" aria-label="New username" placeholder="New username" required><input name="old" type="password" aria-label="Current password" placeholder="Current password" required><button class="btn">Change username</button><p role="status"></p></form>
+<form id="pform" class="box"><h3>Password</h3><input name="old" type="password" aria-label="Current password" placeholder="Current password" required><input name="pw" type="password" aria-label="New password" placeholder="New password (min 6)" minlength="6" required><input name="pw2" type="password" aria-label="Confirm new password" placeholder="Confirm new password" required><button class="btn">Change password</button><p role="status"></p></form></div>
+</div></div></section>
+<script src="script.js?v=20261226b"></script>
+</body>
+</html>
